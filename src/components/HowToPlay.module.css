@@ -1,0 +1,56 @@
+/* Tutorial demos. Keyframes live here: CSS Modules rename them. */
+
+/* Card 1: the outline draws itself, then fills. */
+.outline { width: 150px; height: 150px; }
+.outline path {
+  fill: var(--accent);
+  fill-opacity: 0;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 3.6s ease infinite;
+}
+@keyframes draw {
+  0% { stroke-dashoffset: 1; fill-opacity: 0; }
+  45% { stroke-dashoffset: 0; fill-opacity: 0; }
+  60%, 90% { stroke-dashoffset: 0; fill-opacity: 1; }
+  100% { stroke-dashoffset: 0; fill-opacity: 0; }
+}
+
+/* Card 2: a guess row */
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto 30px 30px;
+  gap: 10px;
+  align-items: center;
+  width: 260px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-elevated);
+  border-left: 4px solid #f0803c;
+}
+.rowName { font-weight: 700; }
+.rowMiles { color: var(--text-secondary); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.rowArrow { display: grid; place-items: center; color: var(--text); animation: swing 3.2s ease infinite; }
+@keyframes swing {
+  0% { transform: rotate(-200deg); }
+  40%, 100% { transform: rotate(0); }
+}
+
+/* Card 3: heat scale */
+.scale { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.marks { display: flex; gap: 10px; }
+.marks span { animation: warm 3s ease infinite both; }
+@keyframes warm {
+  0% { opacity: 0.25; transform: scale(0.85); }
+  20%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0.25; transform: scale(0.85); }
+}
+.scaleLabels { display: flex; justify-content: space-between; width: 100%; font-size: 0.75rem; color: var(--text-dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  .outline path, .rowArrow, .marks span { animation: none; }
+  .outline path { stroke-dashoffset: 0; fill-opacity: 1; }
+}

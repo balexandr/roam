@@ -1,0 +1,59 @@
+.card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 45%, var(--surface-hover), var(--surface) 70%);
+  border: 1px solid var(--border);
+}
+
+.shape {
+  width: min(44vw, 176px);
+  height: min(44vw, 176px);
+  animation: rise 0.5s ease both;
+}
+
+.shape path {
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+.revealed .shape path { fill: var(--brass); stroke: var(--brass); }
+
+.letter {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  animation: rise 0.3s ease both;
+}
+
+.letter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.letter b {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: var(--brass);
+  color: var(--on-accent);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
