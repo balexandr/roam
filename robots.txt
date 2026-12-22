@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://roam.noodlegames.co/sitemap.xml
